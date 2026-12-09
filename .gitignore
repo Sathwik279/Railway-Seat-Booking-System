@@ -1,0 +1,5 @@
+railway.db
+railway.exe
+build/
+*.o
+__pycache__/

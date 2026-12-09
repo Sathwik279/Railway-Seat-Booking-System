@@ -1,6 +1,6 @@
 # Railway Seat Booking System
 
-A Python-based railway ticket booking system that enables users to search for trains, check seat availability, and book tickets.
+A C++ railway ticket booking system backed by SQLite.
 
 ## Features
 
@@ -13,44 +13,40 @@ A Python-based railway ticket booking system that enables users to search for tr
 ## Project Structure
 
 ```
-railway_app/
-├── main.py              # Main application interface
-├── db.py                # Database connection
-├── train_service.py     # Business logic
-├── railway_db.sql       # Database schema
-└── README.md            # Documentation
+.
+├── main.cpp             # Application entry point
+├── include/             # Public module headers
+├── src/                 # Database, service, date, and CLI implementations
+├── sqlite3.c            # SQLite amalgamation
+├── sqlite3.h
+├── schema.sql           # SQLite schema and seed data
+├── CMakeLists.txt       # Build configuration
+└── README.md
 ```
 
 ## Prerequisites
 
-- Python 3.7+
-- MySQL Server
-- MySQL Connector for Python
+- C++17 compiler
+- CMake 3.16+
 
 ## Installation
 
 1. **Install dependencies:**
 
 ```bash
-pip install mysql-connector-python
+No package installation is required. The SQLite amalgamation is included.
 ```
 
 2. **Setup database:**
 
 ```bash
-mysql -u root -p < railway_db.sql
+The database is initialized automatically when the application starts. To reset it, delete `railway.db` and run the application again.
 ```
 
 3. **Update credentials in `db.py`:**
 
 ```python
-def get_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="6116",
-        database="railway_db"
-    )
+The application uses `railway.db` in the current working directory.
 ```
 
 ## Usage
@@ -58,7 +54,9 @@ def get_connection():
 Run the application:
 
 ```bash
-python main.py
+cmake -S . -B build
+cmake --build build
+./build/railway
 ```
 
 ### Steps to Book a Ticket:
